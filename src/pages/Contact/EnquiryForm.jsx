@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import chevronDown from '../../assets/brand/chevron-down.svg';
 import { getVentureBySlug, ventures } from '../Venture/ventures';
+import './contact.css';
 
 import { normalizeOfficeEnquiryMobile, sendEnquiryToGoogle, SITE_VISIT } from '../../config/enquiryForm';
 const enquiryReasons = [

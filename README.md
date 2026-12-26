@@ -39,9 +39,8 @@ The Organization schema uses only the business name, description, address, phone
 
 Run `npm run check:seo` after building to verify generated metadata, schema, canonical URLs, sitemap coverage, and preview asset output.
 
-## Pending Google Forms Integration
+## Google Forms integration
 
-Online enquiry submission is intentionally deferred in Phase 1:
+The home and contact pages both render `src/pages/Contact/EnquiryForm.jsx`, sharing fields, validation, and the confirmation message.
 
-- `src/pages/Contact/EnquiryForm.jsx` validates inputs client-side, prevents network requests and data storage, preserves user input, and displays a notice that online enquiries are not available yet.
-- The `handleSubmit` function in `EnquiryForm.jsx` is the single integration entry point for wiring the future Google Forms → Google Sheets endpoint and field IDs.
+Both submit through `sendEnquiryToGoogle` in `src/config/enquiryForm.js` to the same Google Form and its linked response sheet. That configuration owns the endpoint, field IDs, and option mappings. Preferred visit dates are included in additional notes. The cross-origin Google response cannot be inspected by the browser; a loaded response is not independent verification that a row was stored in the sheet.
