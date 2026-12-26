@@ -1,7 +1,7 @@
 import { siteConfig } from './site.js';
 
 // Intended production origin; domain purchase and launch are still pending.
-export const siteOrigin = 'https://srijayabhoomiinfradevelopers.in';
+export const siteOrigin = 'https://srijayabhoomiinfraanddevelopers.in';
 export const socialImagePath = '/social/office.jpg';
 export const seoPages = {
   '/': {
