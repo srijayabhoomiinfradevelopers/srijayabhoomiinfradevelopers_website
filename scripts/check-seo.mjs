@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { seoPages, siteOrigin, getSeo, socialImagePath } from '../src/config/seo.js';
+import { siteConfig } from '../src/config/site.js';
+
+const read = (path) => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
+const sitemap = read('sitemap.xml');
+const titles = new Set();
+const descriptions = new Set();
+for (const [path, page] of Object.entries(seoPages)) {
+  const html = read(path === '/' ? 'index.html' : path.slice(1) + '/index.html');
+  assert.equal((html.match(/<title\b/g) || []).length, 1);
+  assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert.equal((html.match(/name="description"/g) || []).length, 1);
+  assert.ok(html.includes(`href="${siteOrigin}${path}"`));
+  assert.ok(html.includes(`property="og:url" content="${siteOrigin}${path}"`));
+  assert.ok(html.includes(`property="og:image" content="${siteOrigin}${socialImagePath}"`));
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(!html.includes('noindex'));
+  assert.ok(html.includes('src="/assets/'));
+  const schema = JSON.parse(html.match(/<script data-site-seo type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema['@graph'][0].telephone, siteConfig.contact.phoneHref.slice(4));
+  assert.equal(schema['@graph'][0].address, siteConfig.contact.addressDisplay);
+  assert.equal(schema['@graph'][2].url, siteOrigin + path);
+  assert.ok(sitemap.includes(`<loc>${siteOrigin}${path}</loc>`));
+  assert.equal(getSeo(path + '?venture=bhimaram#details').canonical, siteOrigin + path);
+  titles.add(page.title);
+  descriptions.add(page.description);
+}
+assert.equal(titles.size, 4);
+assert.equal(descriptions.size, 4);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 4);
+assert.ok(read('robots.txt').includes(`Sitemap: ${siteOrigin}/sitemap.xml`));
+assert.ok(read('404.html').includes('noindex, follow'));
+assert.ok(!read('404.html').includes('rel="canonical"'));
+assert.equal(getSeo('/about/').canonical, siteOrigin + '/about');
+assert.equal(getSeo('/missing').robots, 'noindex, follow');
+assert.equal(getSeo('/constructor').robots, 'noindex, follow');
+assert.deepEqual(readFileSync(new URL('../dist' + socialImagePath, import.meta.url)).subarray(0, 2), Buffer.from([0xff, 0xd8]));
+console.log('SEO checks passed for all four routes, 404, sitemap, robots, and social image.');

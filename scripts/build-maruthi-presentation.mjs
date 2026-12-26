@@ -35,7 +35,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
   <text x="110" y="342" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#234638">ORIGINAL SITE PLAN &amp; OFFICIAL SIGNATURES</text>
   <rect x="89" y="369" width="2422" height="${imageHeight + 2}" fill="white" stroke="#c4aa70" stroke-width="2"/>
   <image x="90" y="370" width="${imageWidth}" height="${imageHeight}" href="data:${mime};base64,${plan.toString('base64')}"/>
-  <text x="110" y="${height - 35}" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#455c4b">SRI JAYA BHOOMI INFRA DEVELOPERS</text>
+  <text x="110" y="${height - 35}" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#455c4b">SRI JAYA BHOOMI INFRA AND DEVELOPERS</text>
 </svg>`;
 const output = new URL(`../src/assets/images/venture-layouts/${venture}-signed-presentation.svg`, import.meta.url);
 writeFileSync(output, svg);

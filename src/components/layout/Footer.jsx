@@ -14,7 +14,7 @@ export default function Footer() {
             <Link
               to="/"
               className="brand-plaque brand-plaque--footer"
-              aria-label="Sri Jaya Bhoomi Infra Developers home"
+              aria-label="Sri Jaya Bhoomi Infra and Developers home"
             >
               <img
                 src={brandLogo}

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import Seo from './components/Seo';
 import SiteIntro from './components/layout/SiteIntro';
 import SiteLayout from './components/layout/SiteLayout';
 import Home from './pages/Home/Home';
@@ -21,6 +22,7 @@ function ScrollToTopOnRouteChange() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Seo />
       <SiteIntro />
       <ScrollToTopOnRouteChange />
       <SiteLayout>
@@ -29,6 +31,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/venture" element={<Venture />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<section className="container"><h1>Page not found</h1><p>The page you requested does not exist.</p><Link to="/">Return home</Link></section>} />
         </Routes>
       </SiteLayout>
     </BrowserRouter>

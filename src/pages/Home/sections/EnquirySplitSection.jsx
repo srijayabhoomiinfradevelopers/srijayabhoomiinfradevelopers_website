@@ -55,7 +55,7 @@ export default function EnquirySplitSection() {
               <em className="heading-italic-gold">Site Visit Today</em>
             </h2>
             <p className="home-enquiry__desc">
-              Connect directly with Sri Jayabhoomi Infra Developers for plot
+              Connect directly with Sri Jaya Bhoomi Infra and Developers for plot
               availability, layout plans, and guided site tours across Mancherial.
             </p>
           </div>

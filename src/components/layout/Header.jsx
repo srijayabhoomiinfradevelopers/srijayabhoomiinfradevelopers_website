@@ -32,7 +32,7 @@ export default function Header() {
         <Link
           to="/"
           className="brand-plaque"
-          aria-label="Sri Jaya Bhoomi Infra Developers home"
+          aria-label="Sri Jaya Bhoomi Infra and Developers home"
         >
           <img
             src={brandLogo}

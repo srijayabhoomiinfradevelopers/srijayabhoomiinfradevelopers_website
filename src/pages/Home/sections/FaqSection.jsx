@@ -3,7 +3,7 @@ import plusIcon from '../../../assets/brand/plus.svg';
 
 const faqs = [
   {
-    question: "Where are Sri Jayabhoomi's ventures located?",
+    question: "Where are Sri Jaya Bhoomi's ventures located?",
     answer:
       'We have three residential open-plot ventures in the Mancherial area: our 24-acre Vihanga development, Maruthi Township, and Suvignya Enclave.',
   },

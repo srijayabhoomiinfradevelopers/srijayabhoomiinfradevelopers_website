@@ -2,9 +2,9 @@ const officeMobile = '7671044648';
 
 export const siteConfig = {
   brand: {
-    name: 'Sri Jayabhoomi',
-    subtitle: 'INFRA DEVELOPERS',
-    fullName: 'Sri Jayabhoomi Infra Developers',
+    name: 'Sri Jaya Bhoomi',
+    subtitle: 'INFRA AND DEVELOPERS',
+    fullName: 'Sri Jaya Bhoomi Infra and Developers',
     region: 'Mancherial Area',
     tagline:
       'Residential open plots and planned plotted developments across the Mancherial area.',
@@ -34,16 +34,16 @@ export const siteConfig = {
     {
       label: 'Instagram',
       href: 'https://www.instagram.com/srijayabhoomiinfradevelopers?avpt=MTNhZ2N1Z3p5ZTlkcQ==',
-      ariaLabel: 'Sri Jayabhoomi Instagram',
+      ariaLabel: 'Sri Jaya Bhoomi Instagram',
     },
     {
       label: 'Facebook',
       href: 'https://www.facebook.com/profile.php?id=61586546498001',
-      ariaLabel: 'Sri Jayabhoomi Facebook',
+      ariaLabel: 'Sri Jaya Bhoomi Facebook',
     },
   ],
   footer: {
-    copyright: 'Sri Jayabhoomi Infra Developers · Mancherial Area',
+    copyright: 'Sri Jaya Bhoomi Infra and Developers · Mancherial Area',
     note: 'Plotted Developments · Mancherial',
   },
 };

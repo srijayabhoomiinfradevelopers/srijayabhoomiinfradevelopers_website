@@ -29,7 +29,7 @@ export default function About() {
       <section className="about-hero" aria-labelledby="about-hero-heading">
         <div className="container">
           <div className="about-hero__intro">
-            <p className="eyebrow">ABOUT SRI JAYABHOOMI INFRA DEVELOPERS</p>
+            <p className="eyebrow">ABOUT SRI JAYA BHOOMI INFRA AND DEVELOPERS</p>
             <h1 id="about-hero-heading" className="heading-display about-hero__title">
               Land development built around site clarity across Mancherial.
             </h1>
@@ -65,7 +65,7 @@ export default function About() {
 
             <div className="about-story__body-col">
               <p className="about-story__p">
-                Sri Jayabhoomi Infra Developers focuses on plotted residential
+                Sri Jaya Bhoomi Infra and Developers focuses on plotted residential
                 layouts across Vihanga, Maruthi Township, and Suvignya Enclave. The venture pages show the available layout plans and project details.
               </p>
               <p className="about-story__p">
