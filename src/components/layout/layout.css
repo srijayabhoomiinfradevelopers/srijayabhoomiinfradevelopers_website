@@ -42,9 +42,9 @@
 }
 
 .site-header .brand-plaque__img {
-  width: 230px;
+  width: auto;
   height: 64px;
-  object-fit: fill;
+  object-fit: contain;
 }
 
 .brand-plaque__img--footer {
@@ -156,7 +156,8 @@
 
 @media (max-width: 767px) {
   .site-header .brand-plaque__img {
-    width: min(180px, 55vw);
+    width: auto;
+    max-width: 55vw;
     height: 50px;
   }
 

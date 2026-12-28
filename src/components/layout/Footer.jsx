@@ -70,16 +70,12 @@ export default function Footer() {
           <div className="site-footer__office-col">
             <h3 className="site-footer__heading">SALES OFFICE</h3>
             <div className="site-footer__office-details">
-              <p>
-                Phone:{' '}
-                {siteConfig.contact.phoneHref ? (
-                  <a href={siteConfig.contact.phoneHref}>
-                    {siteConfig.contact.phoneDisplay}
-                  </a>
-                ) : (
-                  siteConfig.contact.phoneDisplay
-                )}
-              </p>
+              {siteConfig.contact.phones.map((phone) => (
+                <p key={phone.href}>
+                  Phone:{' '}
+                  <a href={phone.href}>{phone.display}</a>
+                </p>
+              ))}
               <p>
                 Email:{' '}
                 {siteConfig.contact.emailHref ? (

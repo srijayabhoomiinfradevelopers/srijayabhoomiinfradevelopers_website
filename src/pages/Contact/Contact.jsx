@@ -35,19 +35,14 @@ export default function Contact() {
               <div className="sales-office-card">
                 <h2 className="sales-office-card__title">Sales Office</h2>
                 <div className="sales-office-card__list">
-                  <p>
-                    Phone:{' '}
-                    {siteConfig.contact.phoneHref ? (
-                      <a
-                        href={siteConfig.contact.phoneHref}
-                        className="sales-office-card__link"
-                      >
-                        {siteConfig.contact.phoneDisplay}
+                  {siteConfig.contact.phones.map((phone) => (
+                    <p key={phone.href}>
+                      Phone:{' '}
+                      <a href={phone.href} className="sales-office-card__link">
+                        {phone.display}
                       </a>
-                    ) : (
-                      siteConfig.contact.phoneDisplay
-                    )}
-                  </p>
+                    </p>
+                  ))}
                   <p>
                     WhatsApp:{' '}
                     {siteConfig.contact.whatsappHref ? (

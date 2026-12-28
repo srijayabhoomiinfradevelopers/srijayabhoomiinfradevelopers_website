@@ -20,6 +20,10 @@ export const siteConfig = {
     to: '/contact',
   },
   contact: {
+    phones: [officeMobile, '8309668186', '9849234954'].map((number) => ({
+      display: '+91 ' + number,
+      href: 'tel:+91' + number,
+    })),
     phoneDisplay: '+91 ' + officeMobile,
     phoneHref: 'tel:+91' + officeMobile,
     whatsappDisplay: '+91 ' + officeMobile,
