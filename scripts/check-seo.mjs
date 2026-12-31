@@ -18,6 +18,7 @@ for (const [path, page] of Object.entries(seoPages)) {
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
   assert.ok(!html.includes('noindex'));
   assert.ok(html.includes('src="/assets/'));
+  assert.ok(html.includes('rel="icon" type="image/png" href="/favicon.png"'));
   const schema = JSON.parse(html.match(/<script data-site-seo type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema['@graph'][0].telephone, siteConfig.contact.phoneHref.slice(4));
   assert.equal(schema['@graph'][0].address, siteConfig.contact.addressDisplay);
@@ -37,4 +38,8 @@ assert.equal(getSeo('/about/').canonical, siteOrigin + '/about');
 assert.equal(getSeo('/missing').robots, 'noindex, follow');
 assert.equal(getSeo('/constructor').robots, 'noindex, follow');
 assert.deepEqual(readFileSync(new URL('../dist' + socialImagePath, import.meta.url)).subarray(0, 2), Buffer.from([0xff, 0xd8]));
-console.log('SEO checks passed for all four routes, 404, sitemap, robots, and social image.');
+const favicon = readFileSync(new URL('../dist/favicon.png', import.meta.url));
+assert.deepEqual(favicon.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+assert.equal(favicon.readUInt32BE(16), favicon.readUInt32BE(20), 'Favicon must be square');
+assert.ok(favicon.readUInt32BE(16) >= 48, 'Favicon must be at least 48 pixels');
+console.log('SEO checks passed for all four routes, 404, sitemap, robots, social image, and favicon.');
